@@ -1,0 +1,26 @@
+.cj-ticket {
+  padding: 26px 24px 34px !important;
+  animation: fadeUp 0.6s var(--ease) both;
+}
+
+.cj-ticket-title {
+  font-size: 1.1rem;
+  margin-bottom: 18px !important;
+}
+
+.cj-field {
+  margin-bottom: 16px;
+}
+
+.cj-ticket .btn-lime {
+  width: 100%;
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+}
+
+/* Small directional hint text under the title */
+.cj-ticket-sub {
+  color: var(--gray-500);
+  font-size: 13px;
+  margin: -12px 0 20px;
+}

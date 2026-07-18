@@ -1,0 +1,282 @@
+/* ============================================================
+   SHARED BRAND PATTERNS
+   Reusable primitives every page/component CSS file draws on.
+============================================================ */
+
+/* Glass card: the base surface for every panel in the app */
+.glass-card {
+  background: var(--charcoal-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--lime-dim);
+}
+
+/* Section eyebrow label, used above card titles */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 6px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+/* Primary lime button — the app's one loud color, used sparingly */
+.btn-lime {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--lime), var(--lime-deep));
+  border: none;
+  color: var(--charcoal);
+  font-weight: 600;
+  font-family: var(--font-body);
+  border-radius: var(--radius-sm);
+  padding: 11px 22px;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  box-shadow: 0 8px 20px -8px rgba(198, 255, 78, 0.45);
+}
+
+.btn-lime::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s var(--ease);
+}
+
+.btn-lime:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -8px rgba(198, 255, 78, 0.6);
+  color: var(--charcoal);
+}
+
+.btn-lime:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-lime:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+.btn-lime:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Ghost / outline button for secondary actions */
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--gray-300);
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  font-weight: 500;
+  transition: all 0.25s var(--ease);
+}
+
+.btn-ghost:hover {
+  border-color: var(--lime);
+  color: var(--lime-soft);
+  background: var(--lime-dim);
+}
+
+/* Profit / loss badges for tabular figures */
+.badge-figure {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  display: inline-block;
+}
+
+.badge-figure.is-profit {
+  color: var(--profit);
+  background: var(--profit-dim);
+}
+
+.badge-figure.is-loss {
+  color: var(--loss);
+  background: var(--loss-dim);
+}
+
+/* Live indicator dot, e.g. for news/ticker items */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--profit);
+  display: inline-block;
+  animation: tickerDot 2.2s infinite;
+}
+
+/* Order-ticket signature edge: a perforated bottom border,
+   evokes a physical trade slip. Used on TradeForm. */
+.ticket-edge {
+  position: relative;
+}
+
+.ticket-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 14px;
+  background-image: radial-gradient(circle at 10px 0, var(--charcoal) 7px, transparent 7.5px);
+  background-size: 20px 14px;
+  background-repeat: repeat-x;
+}
+
+/* Form fields, shared across TradeForm / Login / Register */
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.field-input {
+  background: var(--charcoal-surface) !important;
+  border: 1px solid var(--border-soft) !important;
+  color: var(--gray-100) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 11px 14px !important;
+  font-family: var(--font-body) !important;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease) !important;
+}
+
+.field-input::placeholder {
+  color: var(--gray-700);
+}
+
+.field-input:focus {
+  outline: none !important;
+  border-color: var(--lime) !important;
+  box-shadow: 0 0 0 3px var(--lime-dim) !important;
+}
+
+/* Stagger helper: apply with inline --i custom property */
+.stagger-in {
+  opacity: 0;
+  animation: fadeUp 0.6s var(--ease) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* Spinner — used inside buttons and full-panel loading states */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-top-color: var(--charcoal);
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+.spinner.on-dark {
+  border: 2px solid var(--border-soft);
+  border-top-color: var(--lime);
+}
+
+.panel-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px 0;
+  color: var(--gray-500);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* Inline alert banners — connection errors, form errors, success */
+.alert-banner {
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 13.5px;
+  margin-bottom: 16px;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: fadeUp 0.35s var(--ease) both;
+}
+
+.alert-banner.is-error {
+  background: var(--loss-dim);
+  border-color: rgba(255, 122, 110, 0.3);
+  color: var(--loss);
+}
+
+.alert-banner.is-info {
+  background: var(--charcoal-elevated);
+  border-color: var(--border-soft);
+  color: var(--gray-300);
+}
+
+.alert-banner.is-success {
+  background: var(--profit-dim);
+  border-color: rgba(198, 255, 78, 0.3);
+  color: var(--lime-soft);
+}
+
+/* Status pill — user/trade status in admin tables */
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-pill.is-active {
+  color: var(--lime);
+  background: var(--lime-dim);
+}
+
+.status-pill.is-inactive {
+  color: var(--gray-500);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.status-pill.is-flagged {
+  color: var(--loss);
+  background: var(--loss-dim);
+}

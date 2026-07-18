@@ -1,0 +1,39 @@
+.cj-admin-header {
+  margin-bottom: 22px;
+  animation: fadeUp 0.5s var(--ease) both;
+}
+
+.cj-admin-header h1 {
+  font-size: 1.55rem;
+  margin-bottom: 4px;
+}
+
+.cj-admin-header p {
+  color: var(--gray-500);
+  margin: 0;
+  font-size: 14px;
+}
+
+.cj-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.cj-admin-recent {
+  padding: 22px !important;
+  animation: fadeUp 0.6s var(--ease) 0.1s both;
+}
+
+@media (max-width: 1199.98px) {
+  .cj-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cj-stat-grid {
+    grid-template-columns: 1fr;
+  }
+}

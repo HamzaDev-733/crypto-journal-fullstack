@@ -1,0 +1,35 @@
+.cj-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.cj-shell-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cj-shell-content {
+  flex: 1;
+  padding: 26px 28px 60px;
+  animation: fadeIn 0.4s var(--ease);
+}
+
+.cj-scrim {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .cj-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1040;
+  }
+
+  .cj-shell-content {
+    padding: 20px 16px 48px;
+  }
+}

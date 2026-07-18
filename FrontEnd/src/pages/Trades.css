@@ -1,0 +1,15 @@
+.cj-trades-header {
+  margin-bottom: 22px;
+  animation: fadeUp 0.5s var(--ease) both;
+}
+
+.cj-trades-header h1 {
+  font-size: 1.55rem;
+  margin-bottom: 4px;
+}
+
+.cj-trades-header p {
+  color: var(--gray-500);
+  margin: 0;
+  font-size: 14px;
+}

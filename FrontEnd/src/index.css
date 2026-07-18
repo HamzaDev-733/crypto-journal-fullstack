@@ -1,0 +1,144 @@
+/* ============================================================
+   CRYPTO JOURNAL — GLOBAL DESIGN TOKENS
+   Palette: Charcoal (surfaces), Lime (brand/profit), Soft Gray
+   (text/structure). A control-room feel — precise, low-glare,
+   built for long sessions staring at numbers.
+============================================================ */
+
+:root {
+  /* Charcoal surfaces */
+  --charcoal: #16181a;
+  --charcoal-surface: #1e2124;
+  --charcoal-elevated: #26292d;
+  --charcoal-glass: rgba(24, 27, 30, 0.78);
+
+  /* Lime — brand accent, used deliberately, never as a wash */
+  --lime: #c6ff4e;
+  --lime-soft: #dbff8a;
+  --lime-deep: #96c93a;
+  --lime-dim: rgba(198, 255, 78, 0.13);
+
+  /* Soft gray — structure and body text */
+  --gray-100: #eceeef;
+  --gray-300: #b9bec4;
+  --gray-500: #888e94;
+  --gray-700: #5a5f64;
+
+  /* Functional data colors (minimal exception to the 3-color
+     brief: loss needs a color that reads as "down" at a glance) */
+  --profit: var(--lime);
+  --profit-dim: rgba(198, 255, 78, 0.12);
+  --loss: #ff7a6e;
+  --loss-dim: rgba(255, 122, 110, 0.13);
+
+  /* Lines */
+  --border: rgba(198, 255, 78, 0.14);
+  --border-soft: rgba(255, 255, 255, 0.06);
+
+  /* Type */
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  /* Rhythm */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(198, 255, 78, 0.05), transparent),
+    radial-gradient(ellipse 55% 35% at 95% 15%, rgba(198, 255, 78, 0.035), transparent),
+    var(--charcoal);
+  color: var(--gray-100);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--gray-100);
+  margin: 0;
+}
+
+a {
+  color: var(--lime);
+  text-decoration: none;
+}
+
+.figure,
+.mono,
+table td:not(:first-child) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--charcoal); }
+::-webkit-scrollbar-thumb {
+  background: var(--charcoal-elevated);
+  border-radius: 10px;
+  border: 2px solid var(--charcoal);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--lime-dim); }
+
+::selection {
+  background: var(--lime-dim);
+  color: var(--lime-soft);
+}
+
+/* ============================================================
+   Shared keyframes
+============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes tickerDot {
+  0%   { box-shadow: 0 0 0 0 rgba(198, 255, 78, 0.5); }
+  70%  { box-shadow: 0 0 0 6px rgba(198, 255, 78, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(198, 255, 78, 0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

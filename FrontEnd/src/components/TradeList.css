@@ -1,0 +1,92 @@
+.cj-ledger {
+  padding: 24px !important;
+  animation: fadeUp 0.6s var(--ease) 0.08s both;
+}
+
+.cj-ledger-title {
+  font-size: 1.1rem;
+  margin-bottom: 16px !important;
+}
+
+.cj-ledger-table {
+  margin-bottom: 0 !important;
+  background: transparent !important;
+  color: var(--gray-300);
+}
+
+.cj-ledger-table thead th {
+  background: transparent !important;
+  color: var(--gray-500) !important;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 0 12px 12px !important;
+  text-align: left !important;
+}
+
+.cj-ledger-table tbody tr {
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.02) !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  opacity: 0;
+  animation: fadeUp 0.5s var(--ease) forwards;
+  animation-delay: calc(var(--row, 0) * 70ms);
+  transition: background 0.25s var(--ease);
+}
+
+.cj-ledger-table tbody tr > * {
+  background: transparent !important;
+  border: none !important;
+}
+
+.cj-ledger-table tbody tr:hover {
+  background: var(--lime-dim) !important;
+}
+
+.cj-ledger-table td {
+  padding: 13px 12px !important;
+  text-align: left !important;
+  vertical-align: middle;
+  color: var(--gray-300);
+}
+
+.cj-ledger-table td:first-child {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--gray-100);
+}
+
+.cj-empty-row td {
+  text-align: center !important;
+  color: var(--gray-700) !important;
+  padding: 26px 12px !important;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.cj-col-actions {
+  width: 44px;
+  text-align: right !important;
+}
+
+.cj-row-delete {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--gray-500);
+  border-radius: var(--radius-sm);
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.cj-row-delete:hover {
+  color: var(--loss);
+  border-color: rgba(255, 122, 110, 0.35);
+  background: var(--loss-dim);
+}

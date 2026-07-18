@@ -1,0 +1,30 @@
+.cj-equity-panel {
+  padding: 22px !important;
+  height: 100%;
+  animation: fadeUp 0.6s var(--ease) 0.08s both;
+}
+
+.cj-panel-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 18px;
+  color: var(--gray-100);
+}
+
+.cj-equity-canvas-wrap {
+  height: 280px;
+  position: relative;
+}
+
+.cj-panel-empty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--gray-700);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 0 20px;
+}
